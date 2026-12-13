@@ -148,7 +148,7 @@ p{margin:0}
 .venue{font-size:1.05rem;font-weight:600;letter-spacing:.04em}
 .addr{font-size:.82rem;color:var(--ink-2);margin-top:8px;line-height:1.8}
 .addr .tel{color:var(--ink);font-weight:500;font-variant-numeric:tabular-nums}
-.mapbox{margin:26px auto 0;aspect-ratio:1/1;max-width:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden;position:relative;background:#f2f0ea}
+.mapbox{margin:26px auto 0;aspect-ratio:5/6;max-width:100%;border:1px solid var(--line);border-radius:10px;overflow:hidden;position:relative;background:#f2f0ea}
 .mapbox svg{width:100%;height:100%;display:block}
 .mapbox a.open{position:absolute;right:10px;bottom:10px;background:rgba(255,255,255,.95);border:1px solid var(--line);border-radius:999px;padding:7px 12px;font-size:.7rem;font-weight:500;color:var(--ink);text-decoration:none;box-shadow:0 2px 6px rgba(0,0,0,.08)}
 .navs{margin-top:22px;text-align:left}
@@ -336,67 +336,130 @@ footer .sm{font-family:var(--latin);font-size:.8rem;color:var(--ink-3);margin-to
   <p class="addr">서울시 성동구 서울숲2길 32-14<br>갤러리아포레 G층 (B2) · <span class="tel">Tel. 02-3409-0123</span></p>
 
   <div class="mapbox" aria-label="약도">
-    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard, sans-serif">
-      <defs><filter id="sh" x="-20%" y="-20%" width="140%" height="140%"><feDropShadow dx="0" dy="1.5" stdDeviation="1.5" flood-color="#000" flood-opacity=".25"/></filter></defs>
-      <rect width="400" height="400" fill="#f2efe8"/>
-      <!-- 블록(건물군) -->
-      <g fill="#e6e1d6">
-        <rect x="12" y="14" width="78" height="52" rx="3"/><rect x="104" y="12" width="60" height="40" rx="3"/><rect x="178" y="14" width="90" height="46" rx="3"/>
-        <rect x="282" y="12" width="54" height="56" rx="3"/><rect x="350" y="14" width="40" height="46" rx="3"/>
-        <rect x="12" y="80" width="56" height="44" rx="3"/><rect x="226" y="86" width="52" height="46" rx="3"/><rect x="292" y="84" width="46" height="40" rx="3"/><rect x="352" y="80" width="38" height="52" rx="3"/>
-        <rect x="236" y="150" width="46" height="36" rx="3"/><rect x="350" y="150" width="40" height="36" rx="3"/>
-        <rect x="236" y="204" width="56" height="44" rx="3"/><rect x="308" y="204" width="30" height="36" rx="3"/><rect x="352" y="204" width="38" height="40" rx="3"/>
-      </g>
+    <svg viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard, Noto Sans KR, sans-serif" role="img" aria-label="보테가마지오 오시는 길 약도">
+      <title>보테가마지오 오시는 길</title>
+      <defs>
+        <filter id="sh" x="-30%" y="-30%" width="160%" height="160%"><feDropShadow dx="0" dy="1.2" stdDeviation="1.4" flood-color="#2a2521" flood-opacity=".3"/></filter>
+        <marker id="arw" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10z" fill="#c0564b"/></marker>
+      </defs>
+
+      <!-- 바탕 -->
+      <rect width="400" height="480" fill="#f3f1ec"/>
+
+      <!-- 한강 · 중랑천 (남서쪽에서 합류) -->
+      <path d="M-5 422 C5 410 15 399 25 392 L46 391 C110 398 200 406 405 442 L405 485 L-5 485Z" fill="#c9dcec"/>
+      <path d="M405 12 C330 22 255 30 205 42 C150 55 100 80 70 122 C48 154 34 200 30 250 C27 290 28 330 34 362 C36 374 34 388 26 400" stroke="#c9dcec" stroke-width="18" fill="none" stroke-linecap="round"/>
+
       <!-- 서울숲 -->
-      <path d="M14 140 C40 118 110 112 150 130 C175 142 185 170 176 212 C166 256 120 274 70 268 C30 262 10 236 14 200 Z" fill="#cfe2c0"/>
-      <path d="M40 170 C60 160 95 158 118 170 C132 180 134 204 118 220 C96 240 56 236 42 214 C32 198 32 180 40 170Z" fill="#bfd7ad"/>
-      <text x="62" y="200" font-size="13" font-weight="800" fill="#4e7a3a">서울숲</text>
-      <!-- 중랑천/한강 -->
-      <path d="M0 330 C80 318 160 324 240 318 C300 314 350 300 400 292 L400 400 L0 400 Z" fill="#c9ddef"/>
-      <text x="300" y="372" font-size="12" font-weight="500" fill="#5b7fa5">한강</text>
-      <path d="M304 0 C300 40 300 90 310 140 C318 180 322 230 318 300" stroke="#c9ddef" stroke-width="22" fill="none" stroke-linecap="round"/>
-      <text x="326" y="178" font-size="10" fill="#5b7fa5">중랑천</text>
-      <!-- 강변북로 (주요도로) -->
-      <path d="M0 300 C70 288 160 296 250 290 C310 286 360 276 400 268" stroke="#fff" stroke-width="12" fill="none"/>
-      <path d="M0 300 C70 288 160 296 250 290 C310 286 360 276 400 268" stroke="#f3d27a" stroke-width="8" fill="none"/>
-      <text x="14" y="289" font-size="10" fill="#8a7a5a" font-weight="500">강변북로</text>
-      <!-- 성수대교 -->
-      <path d="M344 400 L350 250" stroke="#fff" stroke-width="12" fill="none"/><path d="M344 400 L350 250" stroke="#f3d27a" stroke-width="7" fill="none"/>
-      <text x="356" y="330" font-size="10" fill="#8a7a5a" font-weight="500" transform="rotate(-86 356 330)">성수대교</text>
-      <!-- 뚝섬로 / 아차산로 (일반도로) -->
-      <path d="M0 74 H400" stroke="#fff" stroke-width="10" fill="none"/><path d="M0 74 H400" stroke="#dcd6ca" stroke-width="1" fill="none" stroke-dasharray="0"/>
-      <path d="M0 74 H400" stroke="#fff" stroke-width="8" fill="none"/>
-      <path d="M0 138 H230" stroke="#fff" stroke-width="9" fill="none"/>
-      <path d="M200 74 V300" stroke="#fff" stroke-width="9" fill="none"/>
-      <path d="M296 74 V290" stroke="#fff" stroke-width="7" fill="none"/>
-      <path d="M200 190 H300" stroke="#fff" stroke-width="7" fill="none"/>
-      <text x="212" y="94" font-size="9" fill="#9a9084">왕십리로</text>
-      <text x="90" y="134" font-size="9" fill="#9a9084">뚝섬로</text>
-      <!-- 2호선 (지상 고가) -->
-      <path d="M0 40 H400" stroke="#1db254" stroke-width="3" fill="none" stroke-dasharray="6 4" opacity=".7"/>
-      <!-- 체육센터 -->
-      <rect x="226" y="150" width="46" height="36" rx="3" fill="#d9d2c4"/>
-      <text x="249" y="166" font-size="8" text-anchor="middle" fill="#6b625a">성동구민</text><text x="249" y="177" font-size="8" text-anchor="middle" fill="#6b625a">종합체육센터</text>
-      <!-- 역 -->
-      <g filter="url(#sh)"><circle cx="200" cy="138" r="9" fill="#fff" stroke="#f5a200" stroke-width="3"/></g>
-      <text x="200" y="124" font-size="10.5" font-weight="800" text-anchor="middle" fill="#2a2521">서울숲역</text>
-      <text x="214" y="153" font-size="8.5" fill="#6b625a">5번출구 · 수인분당선</text>
-      <g filter="url(#sh)"><circle cx="296" cy="40" r="9" fill="#fff" stroke="#1db254" stroke-width="3"/></g>
-      <text x="296" y="26" font-size="10.5" font-weight="800" text-anchor="middle" fill="#2a2521">뚝섬역</text>
-      <text x="310" y="56" font-size="8.5" fill="#6b625a">8번출구 · 2호선</text>
-      <!-- 갤러리아포레 -->
-      <g transform="translate(206 160)" filter="url(#sh)">
-        <rect x="0" y="0" width="18" height="48" rx="2" fill="#5a4b3e"/><rect x="22" y="10" width="18" height="38" rx="2" fill="#5a4b3e"/>
-        <g fill="#fff8e6"><rect x="3" y="5" width="3" height="3"/><rect x="9" y="5" width="3" height="3"/><rect x="3" y="12" width="3" height="3"/><rect x="9" y="12" width="3" height="3"/><rect x="25" y="15" width="3" height="3"/><rect x="31" y="15" width="3" height="3"/><rect x="3" y="19" width="3" height="3"/><rect x="9" y="19" width="3" height="3"/></g>
+      <path d="M63 178 C54 208 50 238 48 262 C45 300 45 335 49 360 C52 374 60 384 76 388 L110 392 C160 396 210 402 250 408 L256 349 L157 333 L184 236 L136 236 L136 166 L104 166 C88 166 72 170 63 178Z" fill="#d3e4c4"/>
+
+      <!-- 동부간선도로 → 강변북로 -->
+      <g fill="none" stroke-linecap="round">
+        <path d="M405 34 C330 44 255 52 208 62 C155 75 114 98 86 136 C64 170 52 215 48 262 C45 300 45 335 49 360 C52 374 60 384 76 388" stroke="#d6ccbb" stroke-width="9"/>
+        <path d="M405 434 C300 416 200 400 110 392 C84 389.5 62 388 48 384 C32 379 16 388 -5 407" stroke="#d6ccbb" stroke-width="9"/>
+        <path d="M405 34 C330 44 255 52 208 62 C155 75 114 98 86 136 C64 170 52 215 48 262 C45 300 45 335 49 360 C52 374 60 384 76 388" stroke="#fbf9f4" stroke-width="6"/>
+        <path d="M405 434 C300 416 200 400 110 392 C84 389.5 62 388 48 384 C32 379 16 388 -5 407" stroke="#fbf9f4" stroke-width="6"/>
+        <!-- 성수대교 -->
+        <path d="M70 485 L70 392" stroke="#d6ccbb" stroke-width="10"/>
+        <path d="M70 485 L70 392 C70 368 73 342 74 322" stroke="#fff" stroke-width="7"/>
       </g>
-      <g transform="translate(226 156)" filter="url(#sh)">
-        <path d="M0 -26 C-9 -26 -14 -19 -14 -12 C-14 -2 0 10 0 10 C0 10 14 -2 14 -12 C14 -19 9 -26 0 -26Z" fill="#e2563e"/><circle cx="0" cy="-13" r="5" fill="#fff"/>
+
+      <!-- 일반 도로 -->
+      <g fill="none" stroke="#fff" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M74 322 C104 326 140 332 160 335 L265 351 L405 372" stroke-width="6"/>
+        <path d="M158 334 L186 236 L265 236" stroke-width="5"/>
       </g>
-      <rect x="166" y="100" width="120" height="30" rx="6" fill="#2a2521"/>
-      <text x="226" y="113" font-size="11" font-weight="800" text-anchor="middle" fill="#fff">보테가마지오</text>
-      <text x="226" y="124" font-size="8" text-anchor="middle" fill="#d9d0c4">갤러리아포레 G층 (B2)</text>
+
+      <!-- 성동구민종합체육센터 -->
+      <rect x="193" y="190" width="51" height="38" rx="3" fill="#e4ddd1"/>
+      <text font-size="8" text-anchor="middle" fill="#6b625a"><tspan x="218.5" y="207">성동구민</tspan><tspan x="218.5" y="217.5">종합체육센터</tspan></text>
+
+      <!-- 갤러리아포레 (보테가마지오) -->
+      <rect x="136" y="184" width="52" height="44" rx="3" fill="#ecd3cd" stroke="#c0564b" stroke-width="1.2"/>
+      <rect x="172" y="212" width="12" height="12" rx="3" fill="#c0564b"/>
+      <text x="178" y="221.6" font-size="9" font-weight="700" text-anchor="middle" fill="#fff">P</text>
+
+      <!-- 지하철 노선 -->
+      <g fill="none" stroke-linecap="round">
+        <path d="M196 -5 C215 20 250 40 262 68 C266 80 265 100 265 125 L265 345 C265 390 256 440 246 485" stroke="#fff" stroke-width="10"/>
+        <path d="M270 -5 C272 30 274 70 274 100 C274 120 282 128 296 134 L405 180" stroke="#fff" stroke-width="10"/>
+        <path d="M196 -5 C215 20 250 40 262 68 C266 80 265 100 265 125 L265 345 C265 390 256 440 246 485" stroke="#f5b300" stroke-width="6"/>
+        <path d="M270 -5 C272 30 274 70 274 100 C274 120 282 128 296 134 L405 180" stroke="#1db254" stroke-width="6"/>
+      </g>
+
+      <!-- 자가용 경로: 성수대교 북단 → 서울숲길 → 갤러리아포레 지하주차장 -->
+      <path d="M70 446 L70 396 C70 368 73 344 74 332 Q75 323 83 324 C112 328 140 332 152 334 Q160 335 162 327 L182 250" stroke="#c0564b" stroke-width="2.6" fill="none" stroke-dasharray="7 4" stroke-linejoin="round" marker-end="url(#arw)"/>
+
+      <!-- 도보 경로 -->
+      <g fill="none" stroke="#2a2521" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="0.1 4.6">
+        <path d="M285 152 L258 141 Q250 138 250 146 L250 236 L196 236"/>
+        <path d="M250 266 L250 241"/>
+      </g>
+      <circle cx="192" cy="236" r="3" fill="#2a2521" stroke="#fff" stroke-width="1.2"/>
+
+      <!-- 뚝섬역 -->
+      <g transform="translate(335 150.5) rotate(22.9)" filter="url(#sh)"><rect x="-24" y="-7" width="48" height="14" rx="7" fill="#fff" stroke="#1db254" stroke-width="3"/></g>
+      <circle cx="326" cy="123.5" r="7.5" fill="#1db254"/>
+      <text x="326" y="127" font-size="9.5" font-weight="700" text-anchor="middle" fill="#fff">2</text>
+      <text x="337" y="128" font-size="12.5" font-weight="700" fill="#2a2521">뚝섬역</text>
+      <g filter="url(#sh)"><circle cx="295" cy="156" r="9.5" fill="#1db254" stroke="#fff" stroke-width="2"/></g>
+      <text x="295" y="160" font-size="11.5" font-weight="800" text-anchor="middle" fill="#fff">8</text>
+      <text x="284" y="184" font-size="10.5" font-weight="700" fill="#2a2521">8번 출구</text>
+      <rect x="329" y="173.5" width="46" height="14.5" rx="7.25" fill="#2a2521"/>
+      <text x="352" y="184" font-size="8.5" font-weight="700" text-anchor="middle" fill="#fff">도보 10분</text>
+
+      <!-- 서울숲역 -->
+      <g filter="url(#sh)"><rect x="258" y="268" width="14" height="56" rx="7" fill="#fff" stroke="#f5b300" stroke-width="3"/></g>
+      <text x="282" y="294" font-size="12.5" font-weight="700" fill="#2a2521">서울숲역</text>
+      <rect x="282" y="300" width="50" height="14" rx="7" fill="#f5b300"/>
+      <text x="307" y="310.2" font-size="8.5" font-weight="700" text-anchor="middle" fill="#2a2521">수인분당선</text>
+      <g filter="url(#sh)"><circle cx="247" cy="276" r="9.5" fill="#f5b300" stroke="#fff" stroke-width="2"/></g>
+      <text x="247" y="280" font-size="11.5" font-weight="800" text-anchor="middle" fill="#2a2521">5</text>
+      <text x="233" y="275" font-size="10.5" font-weight="700" text-anchor="end" fill="#2a2521">5번 출구</text>
+      <rect x="193" y="280" width="40" height="14.5" rx="7.25" fill="#2a2521"/>
+      <text x="213" y="290.5" font-size="8.5" font-weight="700" text-anchor="middle" fill="#fff">도보 5분</text>
+
+      <!-- 방면 안내 -->
+      <g font-size="8.5" fill="#6b625a">
+        <text x="255" y="96" text-anchor="end">↑ 왕십리</text>
+        <text x="397" y="200" text-anchor="end">성수 →</text>
+        <text x="239" y="472" text-anchor="end">↓ 압구정로데오</text>
+        <text x="5" y="431">← 옥수역</text>
+      </g>
+
+      <!-- 배경 라벨 -->
+      <text x="98" y="274" font-size="15" font-weight="700" text-anchor="middle" fill="#4e7a3a">서울숲</text>
+      <text x="150" y="462" font-size="14" font-weight="700" fill="#5b7fa5">한강</text>
+      <text x="80" y="436" font-size="9" font-weight="600" fill="#6b625a">성수대교</text>
+      <text x="344" y="25" font-size="9.5" font-weight="600" text-anchor="middle" fill="#5b7fa5" transform="rotate(-7.5 344 25)">중랑천</text>
+      <text x="346" y="59" font-size="8.5" text-anchor="middle" fill="#8a7f72" transform="rotate(-7.5 346 59)">동부간선도로</text>
+      <text x="318" y="413" font-size="8.5" text-anchor="middle" fill="#8a7f72" transform="rotate(9.5 318 413)">강변북로</text>
+
+      <!-- 자가용 안내 -->
+      <g>
+        <rect x="88" y="351" width="152" height="30" rx="6" fill="#fff" stroke="#c0564b" stroke-width="1"/>
+        <text x="164" y="363.5" font-size="9.5" font-weight="700" text-anchor="middle" fill="#c0564b">자가용 · 약 1.5km</text>
+        <text x="164" y="375" font-size="8" text-anchor="middle" fill="#6b625a">성수대교 북단 → 서울숲길 → 지하주차장</text>
+      </g>
+
+      <!-- 보테가마지오 핀 + 이름표 -->
+      <g filter="url(#sh)">
+        <rect x="95" y="130" width="130" height="37" rx="6" fill="#2a2521"/>
+        <path d="M155 166.5 L165 166.5 L160 172Z" fill="#2a2521"/>
+      </g>
+      <text x="160" y="146.5" font-size="13" font-weight="700" text-anchor="middle" fill="#fff">보테가마지오</text>
+      <text x="160" y="159" font-size="8.5" text-anchor="middle" fill="#d9d0c4">갤러리아포레 G층 (B2)</text>
+      <g transform="translate(160 209)" filter="url(#sh)">
+        <path d="M0 0 C-3 -6 -11 -12 -11 -20 A11 11 0 1 1 11 -20 C11 -12 3 -6 0 0Z" fill="#c0564b" stroke="#fff" stroke-width="1.5"/>
+        <path d="M0 -15.5 C-7 -20 -6 -25.5 -2.8 -25.5 C-1.2 -25.5 0 -24.3 0 -23 C0 -24.3 1.2 -25.5 2.8 -25.5 C6 -25.5 7 -20 0 -15.5Z" fill="#fff"/>
+      </g>
+
       <!-- 방위 -->
-      <g transform="translate(22 362)"><circle r="12" fill="#fff" stroke="#e6dfd4"/><path d="M0 -8 L4 4 L0 1 L-4 4Z" fill="#c0564b"/><text x="0" y="-12" font-size="7" text-anchor="middle" fill="#6b625a">N</text></g>
+      <g transform="translate(380 462)">
+        <circle r="11" fill="#fff" stroke="#e0d8cc"/>
+        <path d="M0 -7.5 L3.6 4.5 L0 2 L-3.6 4.5Z" fill="#c0564b"/>
+        <text x="0" y="-13.5" font-size="8" font-weight="700" text-anchor="middle" fill="#6b625a">N</text>
+      </g>
     </svg>
     <a class="open" href="https://map.naver.com/p/search/%EB%B3%B4%ED%85%8C%EA%B0%80%EB%A7%88%EC%A7%80%EC%98%A4" target="_blank" rel="noopener">실제 지도 열기 ↗</a>
   </div>
@@ -421,9 +484,10 @@ footer .sm{font-family:var(--latin);font-size:.8rem;color:var(--ink-3);margin-to
       <div class="li"><span class="dot" style="background:#3d5bab"></span><span class="num">141, 145, 148, 463 · 뚝섬 서울숲 정류장</span></div>
       <div class="li"><span class="dot" style="background:#5bb331"></span><span class="num">121, 2014, 2224, 2413 · 성동구민 종합 체육센터 정류장</span></div>
     </div>
-    <div><h3>주차</h3>
+    <div><h3>자가용 · 주차</h3>
+      <div>성수대교 북단 → 서울숲길 → <b>갤러리아포레 지하주차장</b></div>
       <div>건물 내 지하 B3–B7 <b>2시간 무료</b></div>
-      <div class="sub">안내데스크에서 주차 등록을 부탁드립니다.</div>
+      <div><b>안내데스크에서 주차 등록</b>을 부탁드립니다.</div>
     </div>
   </div>
 </section>
